@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placid Ranch — Memorando de Inversión</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --soil: #2C1A0E;
+  --bark: #4A2C1A;
+  --moss: #3D4A2F;
+  --sage: #6B7A56;
+  --straw: #C4A96B;
+  --cream: #F5EDD8;
+  --linen: #EDE3CC;
+  --water: #4A7C8E;
+  --white: #FDFAF4;
+  --stone: #8A8278;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--soil);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(253,250,244,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,169,107,0.2)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;letter-spacing:0.08em;color:var(--soil);text-transform:uppercase}
+.nav-logo span{color:var(--sage)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--bark);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--sage)}
+.nav-cta{background:var(--soil)!important;color:var(--cream)!important;padding:8px 20px;border-radius:2px}
+
+/* HERO — full bleed image with overlay text */
+.hero{position:relative;height:100vh;overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(20,10,5,0.92) 0%, rgba(20,10,5,0.5) 40%, rgba(20,10,5,0.15) 70%, transparent 100%)}
+.hero-content{position:relative;z-index:2;padding:0 72px 72px;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(196,169,107,0.2);border:1px solid rgba(196,169,107,0.4);padding:6px 14px;border-radius:2px;margin-bottom:24px}
+.hero-badge span{font-size:0.65rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--straw)}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--straw);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(4rem,8vw,9rem);font-weight:700;line-height:0.9;color:var(--cream);margin-bottom:4px}
+.hero-title em{font-style:italic;color:var(--straw)}
+.hero-tagline{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:rgba(237,227,204,0.6);margin-bottom:40px}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero-stats{display:flex;gap:40px}
+.hero-stat-item{border-left:1px solid rgba(196,169,107,0.3);padding-left:20px}
+.hero-stat-value{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--straw);line-height:1}
+.hero-stat-label{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(237,227,204,0.5);margin-top:4px}
+.hero-ctas{display:flex;gap:12px;flex-shrink:0}
+.btn-primary{background:var(--sage);color:var(--white);padding:14px 28px;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-block}
+.btn-primary:hover{background:var(--moss)}
+.btn-ghost{background:transparent;color:var(--cream);padding:14px 28px;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(253,250,244,0.3);border-radius:2px;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--straw);color:var(--straw)}
+
+/* VISUAL STATEMENT — full bleed split */
+.statement{display:grid;grid-template-columns:1fr 1fr;min-height:80vh}
+.statement-img{overflow:hidden;position:relative}
+.statement-img img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease}
+.statement-img:hover img{transform:scale(1.04)}
+.statement-text{background:var(--soil);display:flex;flex-direction:column;justify-content:center;padding:80px 64px}
+.statement-text .section-label{margin-bottom:20px}
+.section-label{font-size:0.65rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--straw);display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';width:32px;height:1px;background:var(--straw)}
+.statement-text h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.5rem);font-weight:700;line-height:1.05;color:var(--cream);margin-bottom:24px}
+.statement-text h2 em{font-style:italic;color:var(--straw)}
+.statement-text p{font-size:0.95rem;line-height:1.8;color:rgba(237,227,204,0.65);margin-bottom:32px}
+.statement-pillars{display:flex;flex-direction:column;gap:16px}
+.statement-pillar{display:flex;gap:16px;align-items:flex-start}
+.pillar-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);margin-top:6px;flex-shrink:0}
+.pillar-text{font-size:0.88rem;line-height:1.6;color:rgba(237,227,204,0.7)}
+.pillar-text strong{color:var(--cream);font-weight:500}
+
+/* IMMERSIVE GRID — 3 images lifestyle */
+.lifestyle{padding:4px;background:var(--soil);display:grid;grid-template-columns:2fr 1fr;grid-template-rows:50vh 50vh;gap:4px}
+.lifestyle-item{overflow:hidden;position:relative;cursor:pointer}
+.lifestyle-item.tall{grid-row:span 2}
+.lifestyle-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s ease;filter:brightness(0.85)}
+.lifestyle-item:hover img{transform:scale(1.06);filter:brightness(1)}
+.lifestyle-label{position:absolute;bottom:20px;left:20px;font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--cream);text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+
+/* ZONES */
+.zones{padding:100px 0;background:var(--linen)}
+.container{max-width:1200px;margin:0 auto;padding:0 48px}
+.section-header{margin-bottom:60px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.1;color:var(--soil);margin-top:16px}
+.section-title em{font-style:italic;color:var(--sage)}
+.zones-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(44,26,14,0.1);border-radius:4px;overflow:hidden}
+.zone-card{background:var(--white);padding:40px 32px;transition:background 0.3s}
+.zone-card:hover{background:var(--soil)}
+.zone-card:hover .zone-title{color:var(--cream)}
+.zone-card:hover .zone-tag{border-color:rgba(196,169,107,0.4);color:var(--straw);background:rgba(196,169,107,0.1)}
+.zone-card:hover .zone-acres{color:var(--stone)}
+.zone-card:hover .zone-desc{color:rgba(237,227,204,0.7)}
+.zone-card:hover .zone-items li{color:rgba(237,227,204,0.6)}
+.zone-card:hover .zone-items li::before{color:var(--straw)}
+.zone-letter{font-family:'Playfair Display',serif;font-size:7rem;font-weight:700;color:rgba(196,169,107,0.08);line-height:1;margin-bottom:-20px}
+.zone-tag{display:inline-block;border:1px solid rgba(44,26,14,0.15);color:var(--sage);padding:4px 10px;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;border-radius:2px;margin-bottom:16px;transition:all 0.3s}
+.zone-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--soil);margin-bottom:6px;transition:color 0.3s}
+.zone-acres{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone);margin-bottom:16px;transition:color 0.3s}
+.zone-desc{font-size:0.82rem;line-height:1.7;color:var(--bark);margin-bottom:20px;transition:color 0.3s}
+.zone-items{list-style:none;display:flex;flex-direction:column;gap:8px}
+.zone-items li{font-size:0.78rem;color:var(--stone);padding-left:16px;position:relative;transition:color 0.3s}
+.zone-items li::before{content:'→';position:absolute;left:0;color:var(--sage);font-size:0.65rem;transition:color 0.3s}
+
+/* AMENITIES VISUAL */
+.amenities-visual{padding:0;overflow:hidden}
+.amenities-banner{position:relative;height:70vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.amenities-banner-img{position:absolute;inset:0}
+.amenities-banner-img img{width:100%;height:100%;object-fit:cover}
+.amenities-banner-img::after{content:'';position:absolute;inset:0;background:rgba(20,10,5,0.65)}
+.amenities-banner-text{position:relative;z-index:2;text-align:center;padding:0 40px}
+.amenities-banner-text h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:700;color:var(--cream);line-height:1}
+.amenities-banner-text h2 em{font-style:italic;color:var(--straw)}
+.amenities-banner-text p{font-size:1rem;color:rgba(237,227,204,0.7);margin-top:16px;font-family:'Playfair Display',serif;font-style:italic}
+.amenities-cards{background:var(--soil);padding:2px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.amenity-tile{background:rgba(44,26,14,0.7);padding:28px 16px;text-align:center;transition:background 0.2s;cursor:default}
+.amenity-tile:hover{background:var(--sage)}
+.amenity-icon{font-size:1.6rem;margin-bottom:12px}
+.amenity-name{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream);margin-bottom:4px}
+.amenity-detail{font-size:0.62rem;color:var(--stone);line-height:1.4}
+.amenity-tile:hover .amenity-detail{color:rgba(253,250,244,0.8)}
+
+/* CABINS FEATURE */
+.cabins-feature{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.cabins-gallery{display:grid;grid-template-rows:1fr 1fr;overflow:hidden}
+.cabin-img-top,.cabin-img-bot{overflow:hidden}
+.cabin-img-top img,.cabin-img-bot img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.cabin-img-top:hover img,.cabin-img-bot:hover img{transform:scale(1.05)}
+.cabins-info{background:var(--linen);display:flex;flex-direction:column;justify-content:center;padding:80px 64px}
+.cabins-info .section-label{margin-bottom:20px}
+.cabins-info h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,3rem);font-weight:700;color:var(--soil);line-height:1.05;margin-bottom:20px}
+.cabins-info h2 em{font-style:italic;color:var(--sage)}
+.cabins-info p{font-size:0.9rem;line-height:1.8;color:var(--bark);margin-bottom:32px}
+.cabin-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.spec-box{background:var(--white);padding:18px;border-radius:3px;border-left:3px solid var(--sage)}
+.spec-val{font-family:'DM Mono',monospace;font-size:1.3rem;font-weight:500;color:var(--soil)}
+.spec-lbl{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--stone);margin-top:2px}
+.finish-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ftag{background:var(--soil);color:var(--cream);padding:5px 12px;border-radius:2px;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase}
+
+/* ECONOMICS */
+.economics{background:var(--soil);padding:100px 0}
+.economics .section-label{color:var(--straw)}
+.economics .section-label::before{background:var(--straw)}
+.economics-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;margin-top:60px;align-items:start}
+.cashflow-card{border:1px solid rgba(196,169,107,0.2);border-radius:4px;overflow:hidden}
+.cf-header{background:var(--sage);padding:22px 28px;display:flex;justify-content:space-between;align-items:center}
+.cf-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white)}
+.cf-price{font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--white)}
+.cf-row{display:flex;justify-content:space-between;padding:15px 28px;border-bottom:1px solid rgba(196,169,107,0.08)}
+.cf-row.pos{background:rgba(107,122,86,0.1)}
+.cf-row.total{background:rgba(196,169,107,0.12);border-top:1px solid rgba(196,169,107,0.25)}
+.cf-label{font-size:0.8rem;color:rgba(237,227,204,0.65)}
+.cf-val{font-family:'DM Mono',monospace;font-size:0.88rem;color:var(--cream)}
+.cf-val.neg{color:#E07070}
+.cf-val.gold{color:var(--straw);font-size:1.1rem;font-weight:600}
+.returns-side h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--cream);margin-bottom:8px}
+.returns-side p{font-size:0.85rem;line-height:1.75;color:rgba(237,227,204,0.6);margin-bottom:28px}
+.returns-big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.ret-card{background:rgba(253,250,244,0.05);border:1px solid rgba(196,169,107,0.18);border-radius:4px;padding:28px 20px;text-align:center;transition:background 0.2s}
+.ret-card:hover{background:rgba(107,122,86,0.15)}
+.ret-val{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--straw);line-height:1}
+.ret-lbl{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--stone);margin-top:6px}
+.pitch-box{background:rgba(196,169,107,0.1);border:1px solid rgba(196,169,107,0.25);border-radius:4px;padding:24px 28px}
+.pitch-box p{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;color:var(--cream);line-height:1.7}
+
+/* INVESTOR OFFER */
+.offer{padding:100px 0;background:var(--white)}
+.offer-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:60px}
+.offer-box{border:1px solid rgba(44,26,14,0.1);border-radius:4px;overflow:hidden}
+.ob-header{background:var(--soil);padding:22px 28px}
+.ob-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream)}
+.ob-header p{font-size:0.72rem;color:var(--stone);margin-top:4px}
+.ob-row{display:flex;justify-content:space-between;padding:16px 28px;border-bottom:1px solid rgba(44,26,14,0.07)}
+.ob-label{font-size:0.8rem;color:var(--bark)}
+.ob-val{font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--soil)}
+.ob-val.hl{color:var(--sage);font-size:1rem;font-weight:600}
+.waterfall{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.wf-step{display:flex;gap:16px;align-items:flex-start}
+.wf-n{width:28px;height:28px;background:var(--soil);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;color:var(--straw);flex-shrink:0;font-family:'DM Mono',monospace}
+.wf-c h5{font-size:0.82rem;font-weight:500;color:var(--soil);margin-bottom:2px}
+.wf-c p{font-size:0.75rem;color:var(--stone)}
+.total-box{background:var(--soil);border-radius:4px;padding:24px 28px;margin-top:24px}
+.total-row{display:flex;justify-content:space-between;margin-bottom:10px}
+.total-row:last-child{margin-bottom:0;border-top:1px solid rgba(196,169,107,0.2);padding-top:12px;margin-top:4px}
+.total-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone)}
+.total-val{font-family:'DM Mono',monospace;color:var(--straw)}
+.total-val.big{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700}
+
+/* SCENARIOS */
+.scenarios{background:var(--linen);padding:100px 0}
+.scen-tabs{display:flex;gap:2px;background:rgba(44,26,14,0.1);border-radius:4px;overflow:hidden;margin:40px 0 32px;width:fit-content}
+.scen-tab{padding:12px 28px;font-size:0.72rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;color:var(--stone);background:transparent;border:none;transition:all 0.2s}
+.scen-tab.active{background:var(--soil);color:var(--cream)}
+.scen-panel{display:none}
+.scen-panel.active{display:grid;grid-template-columns:180px 1fr;gap:48px;align-items:start;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.scen-stat{background:var(--soil);border-radius:4px;padding:36px 24px;text-align:center}
+.scen-moic{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:700;color:var(--straw);line-height:1}
+.scen-moic-lbl{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--stone);margin:6px 0 20px}
+.scen-irr{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--cream)}
+.scen-irr-lbl{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--stone)}
+.scen-table{width:100%;border-collapse:collapse}
+.scen-table th{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--stone);text-align:left;padding:0 0 14px;border-bottom:1px solid rgba(44,26,14,0.12)}
+.scen-table td{padding:13px 0;border-bottom:1px solid rgba(44,26,14,0.06);font-size:0.82rem;color:var(--bark)}
+.scen-table td:last-child{text-align:right;font-family:'DM Mono',monospace;color:var(--soil);font-weight:500}
+.scen-table tr.hl td{background:rgba(107,122,86,0.07);color:var(--moss);font-weight:600}
+
+/* GALLERY */
+.gallery{background:var(--soil);padding:80px 0 0}
+.gallery .section-label{color:var(--straw)}
+.gallery .section-label::before{background:var(--straw)}
+.gal-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--cream);margin-top:16px;margin-bottom:8px}
+.gal-title em{font-style:italic;color:var(--straw)}
+.gal-sub{font-size:0.88rem;color:rgba(237,227,204,0.5);margin-bottom:0;font-family:'Playfair Display',serif;font-style:italic}
+.gal-tabs{display:flex;gap:2px;background:rgba(253,250,244,0.05);border-radius:4px;overflow:hidden;margin:32px 0 16px;width:fit-content}
+.gal-tab{padding:10px 22px;font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;color:var(--stone);background:transparent;border:none;transition:all 0.2s}
+.gal-tab.active{background:var(--sage);color:var(--white)}
+.gal-panel{display:none}
+.gal-panel.active{display:block;animation:fadeIn 0.3s ease}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:4px;margin-top:4px}
+.gal-item{overflow:hidden;position:relative;cursor:pointer}
+.gal-item.tall{grid-row:span 2}
+.gal-item.wide{grid-column:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;filter:brightness(0.88)}
+.gal-item:hover img{transform:scale(1.08);filter:brightness(1)}
+.gal-overlay{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(44,26,14,0.85) 0%,transparent 100%);transform:translateY(100%);transition:transform 0.3s;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--straw);font-weight:500}
+.gal-item:hover .gal-overlay{transform:translateY(0)}
+
+/* TIMELINE */
+.timeline{padding:100px 0;background:var(--white)}
+.tl-track{position:relative;margin-top:60px;padding-left:40px}
+.tl-track::before{content:'';position:absolute;left:0;top:20px;bottom:20px;width:2px;background:linear-gradient(to bottom,var(--sage),var(--straw));border-radius:2px}
+.tl-item{display:grid;grid-template-columns:130px 1fr;gap:32px;margin-bottom:44px;position:relative;align-items:start}
+.tl-item::before{content:'';position:absolute;left:-44px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--sage);border:2px solid var(--white);box-shadow:0 0 0 3px rgba(107,122,86,0.25)}
+.tl-period{font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);padding-top:3px}
+.tl-content h4{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--soil);margin-bottom:6px}
+.tl-content p{font-size:0.8rem;line-height:1.65;color:var(--bark)}
+.tl-badge{display:inline-block;background:rgba(107,122,86,0.1);color:var(--moss);padding:3px 10px;border-radius:2px;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;margin-top:8px}
+
+/* BACKSTOP */
+.backstop{background:var(--linen);padding:100px 0}
+.backstop-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:60px}
+.cov-card{background:var(--soil);border-radius:4px;padding:40px}
+.cov-big{text-align:center;margin-bottom:32px}
+.cov-num{font-family:'Playfair Display',serif;font-size:5rem;font-weight:700;color:var(--straw);line-height:1}
+.cov-lbl{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--stone);margin-top:4px}
+.bar-group{display:flex;flex-direction:column;gap:14px}
+.bar-item{}
+.bar-labels{display:flex;justify-content:space-between;font-size:0.7rem;color:rgba(237,227,204,0.55);margin-bottom:6px}
+.bar-track{height:8px;background:rgba(253,250,244,0.08);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--sage)}
+.bar-fill.gold{background:var(--straw)}
+.income-list{display:flex;flex-direction:column;gap:16px}
+.income-item{background:var(--white);border-radius:4px;padding:18px 20px;border-left:4px solid var(--sage);display:flex;justify-content:space-between;align-items:center}
+.income-item h5{font-family:'Playfair Display',serif;font-size:0.9rem;color:var(--soil);margin-bottom:2px}
+.income-item p{font-size:0.7rem;color:var(--stone)}
+.income-amount{font-family:'DM Mono',monospace;font-size:1rem;color:var(--soil);font-weight:500;white-space:nowrap}
+.income-total{background:var(--soil);border-radius:4px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.income-total span:first-child{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone)}
+.income-total span:last-child{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--straw)}
+
+/* CTA */
+.cta-section{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0}
+.cta-bg img{width:100%;height:100%;object-fit:cover}
+.cta-bg::after{content:'';position:absolute;inset:0;background:rgba(20,10,5,0.82)}
+.cta-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:80px 48px;text-align:center}
+.cta-inner h2{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:var(--cream);line-height:1.05;margin-bottom:16px}
+.cta-inner h2 em{font-style:italic;color:var(--straw)}
+.cta-inner p{font-size:0.95rem;color:rgba(237,227,204,0.65);margin-bottom:40px;line-height:1.75}
+.cta-form{background:rgba(253,250,244,0.07);border:1px solid rgba(253,250,244,0.12);border-radius:4px;padding:36px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field.full{grid-column:span 2}
+.form-field label{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(253,250,244,0.45)}
+.form-field input,.form-field select,.form-field textarea{background:rgba(253,250,244,0.07);border:1px solid rgba(253,250,244,0.15);border-radius:2px;padding:11px 14px;font-size:0.83rem;color:var(--cream);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--straw)}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(253,250,244,0.25)}
+.form-field select option{background:#2C1A0E}
+.submit-btn{width:100%;background:var(--sage);color:var(--white);padding:16px;font-size:0.75rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;margin-top:6px;transition:background 0.2s}
+.submit-btn:hover{background:var(--moss)}
+.disclaimer{font-size:0.6rem;color:rgba(253,250,244,0.25);line-height:1.6;text-align:left;margin-top:14px}
+
+footer{background:var(--soil);padding:36px 48px;display:flex;justify-content:space-between;align-items:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--cream)}
+.footer-brand span{color:var(--sage)}
+.footer-meta{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);text-align:right;line-height:1.8}
+
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hero-content{padding:0 24px 48px}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:24px}
+  .statement,.cabins-feature{grid-template-columns:1fr}
+  .statement-img{height:50vw}
+  .lifestyle{grid-template-columns:1fr;grid-template-rows:auto}
+  .lifestyle-item.tall{grid-row:auto}
+  .zones-grid,.offer-layout,.backstop-grid,.economics-layout{grid-template-columns:1fr;gap:32px}
+  .amenities-cards{grid-template-columns:repeat(3,1fr)}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .container{padding:0 20px}
+  .form-row{grid-template-columns:1fr}
+  .form-field.full{grid-column:auto}
+  .scen-panel.active{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:90px 1fr;gap:16px}
+  footer{flex-direction:column;gap:12px;text-align:center}
+  .footer-meta{text-align:center}
+  .returns-big{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Placid <span>Ranch</span></div>
+  <ul class="nav-links">
+    <li><a href="#concept">Concepto</a></li>
+    <li><a href="#amenities">Vivir Aquí</a></li>
+    <li><a href="#cabins">Cabañas</a></li>
+    <li><a href="#economics">Retornos</a></li>
+    <li><a href="#offer">La Oferta</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#interest" class="nav-cta">Expresar Interés</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245383/IMG_4140_bazkec.webp" alt="Placid Ranch aerial">
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span>Memorando de Inversión · BKS-2026-PLR-003</span></div>
+    <h1 class="hero-title">Placid<br><em>Ranch</em></h1>
+    <p class="hero-tagline">134 acres de naturaleza en Florida. Una comunidad singular.</p>
+    <div class="hero-bottom">
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">4.7x</div>
+          <div class="hero-stat-label">MOIC Máximo</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">12%</div>
+          <div class="hero-stat-label">Retorno Pref.</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">$700K</div>
+          <div class="hero-stat-label">Capital Buscado</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">134ac</div>
+          <div class="hero-stat-label">Lake Placid, FL</div>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#offer" class="btn-primary">Ver la Oferta</a>
+        <a href="#gallery" class="btn-ghost">Ver la Tierra</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement" id="concept">
+  <div class="statement-img">
+    <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245398/IMG_4137_due8ns.webp" alt="The land">
+  </div>
+  <div class="statement-text">
+    <div class="section-label">La Oportunidad</div>
+    <h2>Un campo de golf cerrado,<br><em>reimaginado</em> como comunidad</h2>
+    <p>Placid Lakes Country Club cerró sus fairways en abril de 2025. Lo que queda son 134 acres de canopy de robles maduros, lagunas naturales, un restaurante en operación con licencia de licor, e infraestructura que la mayoría de desarrolladores gastan millones en construir desde cero.</p>
+    <p>Placid Ranch es la conversión de este activo dormido en una comunidad agro-residencial basada en la naturaleza — donde las familias son dueñas de tierra real, las cabañas generan ingresos reales, y el paisaje mismo se convierte en el estilo de vida.</p>
+    <div class="statement-pillars">
+      <div class="statement-pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>134 acres</strong> con carreteras, utilidades, estacionamiento, clubhouse, canchas de tenis y restaurante existentes</div>
+      </div>
+      <div class="statement-pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>En el mercado desde 2023</strong> sin comprador — los compradores de golf no lo ven. Nosotros lo vemos diferente.</div>
+      </div>
+      <div class="statement-pillar">
+        <div class="pillar-dot"></div>
+        <div class="pillar-text"><strong>10.87% de apreciación anual</strong> en Highlands County en la última década — top 10% nacional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE GRID -->
+<div class="lifestyle">
+  <div class="lifestyle-item tall">
+    <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245403/6E2DB016-7008-4F9B-8170-4D4B00F80FEC_gxshcb.png" alt="Community garden at dusk">
+    <div class="lifestyle-label">Jardín Comunitario · Atardecer</div>
+  </div>
+  <div class="lifestyle-item">
+    <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245378/IMG_5086_rbgsgd.jpg" alt="Cabin style">
+    <div class="lifestyle-label">Estética de Cabaña</div>
+  </div>
+  <div class="lifestyle-item">
+    <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245403/1FCBB779-ECE3-4822-A95D-47811BF994D3_o0jhbz.png" alt="Dome garden">
+    <div class="lifestyle-label">Jardín de Hierbas · Vida Agro</div>
+  </div>
+</div>
+
+<!-- ZONES -->
+<section class="zones" id="zones">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Estrategia de Tierra</div>
+      <h2 class="section-title">Tres <em>zonas,</em> una visión coherente</h2>
+    </div>
+    <div class="zones-grid">
+      <div class="zone-card">
+        <div class="zone-letter">A</div>
+        <div class="zone-tag">Zona A · Residencial</div>
+        <h3 class="zone-title">Los Lotes</h3>
+        <div class="zone-acres">~67 acres · Título Pleno</div>
+        <p class="zone-desc">Subdivisión en lotes con título individual y construcción opcional de cabaña. Cada propietario tiene una escritura real. Cada cabaña entra al pool de rentas.</p>
+        <ul class="zone-items">
+          <li>80 lotes de 0.5 a 0.84 acres cada uno</li>
+          <li>30 lotes solos a $39,000</li>
+          <li>50 lotes con cabaña a $150,000–$175,000</li>
+          <li>HOA gobierna diseño + pool de rentas</li>
+          <li>Ventas Zona A devuelven capital al inversionista</li>
+        </ul>
+      </div>
+      <div class="zone-card">
+        <div class="zone-letter">B</div>
+        <div class="zone-tag">Zona B · Hub de Hospitalidad</div>
+        <h3 class="zone-title">El Hub</h3>
+        <div class="zone-acres">~4 acres · Activo Permanente</div>
+        <p class="zone-desc">El clubhouse existente se convierte en el ancla social — restaurante, canchas, piscina, eventos. El núcleo alrededor del cual orbita la comunidad.</p>
+        <ul class="zone-items">
+          <li>Restaurante Casa Tequila · arriendo activo + licencia de licor</li>
+          <li>4 canchas de padel + 2 de pickleball + 2 de tenis</li>
+          <li>Cancha de fútbol · grama sintética</li>
+          <li>Piscina comunitaria + jardín de eventos</li>
+          <li>Sala de juegos: billar, ping pong, arcade</li>
+        </ul>
+      </div>
+      <div class="zone-card">
+        <div class="zone-letter">C</div>
+        <div class="zone-tag">Zona C · Reserva Natural</div>
+        <h3 class="zone-title">La Tierra</h3>
+        <div class="zone-acres">~63 acres · Conservación</div>
+        <p class="zone-desc">Humedales, lagunas y fairways convertidos en recreación pasiva. El corazón verde de la comunidad. Nunca desarrollado. Siempre disfrutado.</p>
+        <ul class="zone-items">
+          <li>Circuito de kayak alrededor de la laguna principal</li>
+          <li>Senderos naturales + avistamiento de aves</li>
+          <li>Huerto comunitario + jardines comestibles</li>
+          <li>Circuito de minigolf de 9 hoyos</li>
+          <li>Alianza con Archbold Biological Station</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities-visual" id="amenities">
+  <div class="amenities-banner">
+    <div class="amenities-banner-img">
+      <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245403/6F43A198-E042-4F77-815C-4E5C36736B6B_twcw4d.png" alt="Community life">
+    </div>
+    <div class="amenities-banner-text">
+      <h2>La vida en<br><em>Placid Ranch</em></h2>
+      <p>No es una urbanización. Es una comunidad en la que realmente quieres vivir.</p>
+    </div>
+  </div>
+  <div class="amenities-cards">
+    <div class="amenity-tile"><div class="amenity-icon">🎾</div><div class="amenity-name">Tennis</div><div class="amenity-detail">2 canchas · iluminadas</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🏓</div><div class="amenity-name">Pickleball</div><div class="amenity-detail">2 canchas dedicadas</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🎯</div><div class="amenity-name">Padel</div><div class="amenity-detail">4 canchas de vidrio</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">⚽</div><div class="amenity-name">Soccer</div><div class="amenity-detail">Cancha completa · grama</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🏊</div><div class="amenity-name">Pool</div><div class="amenity-detail">Comunitaria · solárium</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🛶</div><div class="amenity-name">Kayaking</div><div class="amenity-detail">Circuito en laguna</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">⛳</div><div class="amenity-name">Mini Golf</div><div class="amenity-detail">9 hoyos · natural</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🎱</div><div class="amenity-name">Game Room</div><div class="amenity-detail">Billar · arcade</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🌱</div><div class="amenity-name">Garden</div><div class="amenity-detail">Camas comunitarias</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🍋</div><div class="amenity-name">Orchard</div><div class="amenity-detail">Cítricos · mango · aguacate</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🦜</div><div class="amenity-name">Trails</div><div class="amenity-detail">3km · avistamiento de aves</div></div>
+    <div class="amenity-tile"><div class="amenity-icon">🍽️</div><div class="amenity-name">Restaurant</div><div class="amenity-detail">Casa Tequila · abierto ahora</div></div>
+  </div>
+</section>
+
+<!-- CABINS -->
+<section class="cabins-feature" id="cabins">
+  <div class="cabins-gallery">
+    <div class="cabin-img-top">
+      <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245378/IMG_5085_z11yvs.jpg" alt="Cabin exterior">
+    </div>
+    <div class="cabin-img-bot">
+      <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245378/IMG_5086_rbgsgd.jpg" alt="Cabin detail">
+    </div>
+  </div>
+  <div class="cabins-info">
+    <div class="section-label">El Producto</div>
+    <h2>Construido para <em>durar</em><br>y generar</h2>
+    <p>Cumple el Código de Construcción de Florida, construido en sitio por artesanos regionales. Marco de bloque estructural o madera pesada, techo metálico, revestimiento de madera natural, acentos en piedra y concreto. No es un galpón — es un hogar real que genera ingresos cada noche que no estás.</p>
+    <div class="cabin-specs">
+      <div class="spec-box"><div class="spec-val">$150K</div><div class="spec-lbl">Cabaña + Lote</div></div>
+      <div class="spec-box"><div class="spec-val">$70K</div><div class="spec-lbl">Costo de Construcción</div></div>
+      <div class="spec-box"><div class="spec-val">400–600</div><div class="spec-lbl">Sq Ft</div></div>
+      <div class="spec-box"><div class="spec-val">6–8 wk</div><div class="spec-lbl">Tiempo de Construcción</div></div>
+    </div>
+    <div class="finish-tags">
+      <span class="ftag">Revestimiento Madera</span>
+      <span class="ftag">Techo Metálico</span>
+      <span class="ftag">Acentos en Piedra</span>
+      <span class="ftag">Deck Privado</span>
+      <span class="ftag">A/C Mini-Split</span>
+      <span class="ftag">Cocina Completa</span>
+      <span class="ftag">Resistente Huracanes</span>
+      <span class="ftag">Casa Inteligente</span>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMICS -->
+<section class="economics" id="economics">
+  <div class="container">
+    <div class="section-label">Retorno del Comprador</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--cream);margin-top:16px;margin-bottom:0">La cabaña <em style="font-style:italic;color:var(--straw)">se paga sola</em></h2>
+    <div class="economics-layout">
+      <div class="cashflow-card">
+        <div class="cf-header">
+          <h3>P&G Mensual · Propietario</h3>
+          <span class="cf-price">$150,000</span>
+        </div>
+        <div class="cf-row"><span class="cf-label">Ingreso pool de rentas (70%)</span><span class="cf-val">+$2,571</span></div>
+        <div class="cf-row"><span class="cf-label">Hipoteca P+I · 20% inicial · 7%</span><span class="cf-val neg">−$931</span></div>
+        <div class="cf-row"><span class="cf-label">Cuota HOA</span><span class="cf-val neg">−$350</span></div>
+        <div class="cf-row"><span class="cf-label">Seguro + Impuesto predial</span><span class="cf-val neg">−$321</span></div>
+        <div class="cf-row"><span class="cf-label">Reserva mantenimiento</span><span class="cf-val neg">−$100</span></div>
+        <div class="cf-row total pos"><span class="cf-label" style="font-weight:600;color:var(--cream)">Flujo Neto Mensual</span><span class="cf-val gold">+$869</span></div>
+      </div>
+      <div class="returns-side">
+        <h3>Tu dinero trabaja<br>mientras tú descansas</h3>
+        <p>A 62% de ocupación y $195 ADR, la cabaña genera $30,835 al año en ingresos brutos de renta. Después de nuestra comisión de gestión, recibes $21,585/año — suficiente para cubrir todos los costos y aún dejar dinero en tu bolsillo, cada mes.</p>
+        <div class="returns-big">
+          <div class="ret-card"><div class="ret-val">25.9%</div><div class="ret-lbl">Cash-on-Cash</div></div>
+          <div class="ret-card"><div class="ret-val">2.84x</div><div class="ret-lbl">MOIC 5 años</div></div>
+          <div class="ret-card"><div class="ret-val">~28%</div><div class="ret-lbl">TIR 5 años</div></div>
+          <div class="ret-card"><div class="ret-val">$40K</div><div class="ret-lbl">Efectivo para Cierre</div></div>
+        </div>
+        <div class="pitch-box">
+          <p>"Con $40,250 para cerrar, tu cabaña se paga sola, produce $869 libres al mes, y en 5 años casi has triplicado tu inversión."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTOR OFFER -->
+<section class="offer" id="offer">
+  <div class="container">
+    <div class="section-label">La Oferta</div>
+    <h2 class="section-title">Lo que les<br><em>ofrecemos a los inversionistas</em></h2>
+    <div class="offer-layout">
+      <div>
+        <div class="offer-box">
+          <div class="ob-header"><h3>Estructura de Capital</h3><p>Equity preferente · Inversionistas calificados</p></div>
+          <div class="ob-row"><span class="ob-label">Capital Buscado</span><span class="ob-val hl">$700,000</span></div>
+          <div class="ob-row"><span class="ob-label">Estructura</span><span class="ob-val">Equity Preferente</span></div>
+          <div class="ob-row"><span class="ob-label">Retorno Preferente</span><span class="ob-val">12% / year</span></div>
+          <div class="ob-row"><span class="ob-label">División Utilidades Zona A</span><span class="ob-val">50/50 después de pref + capital</span></div>
+          <div class="ob-row"><span class="ob-label">Equity Zona B</span><span class="ob-val">50% interés titulado</span></div>
+          <div class="ob-row"><span class="ob-label">Equity Zona C</span><span class="ob-val">50% interés titulado</span></div>
+          <div class="ob-row"><span class="ob-label">Horizonte de Inversión</span><span class="ob-val">2–3 años</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--soil);margin-bottom:24px">Cascada de Distribución</h3>
+        <div class="waterfall">
+          <div class="wf-step"><div class="wf-n">①</div><div class="wf-c"><h5>Devolución de Capital — $700,000</h5><p>Priorizado de ventas de lotes y cabañas Zona A</p></div></div>
+          <div class="wf-step"><div class="wf-n">②</div><div class="wf-c"><h5>Retorno Preferente — 12% / year</h5><p>$168,000 en 2 años. Pagado de los ingresos Zona A</p></div></div>
+          <div class="wf-step"><div class="wf-n">③</div><div class="wf-c"><h5>División 50/50 — Remanente Zona A</h5><p>Caso base: $577K al inversionista de ventas de lotes</p></div></div>
+          <div class="wf-step"><div class="wf-n">④</div><div class="wf-c"><h5>Equity Titulado — Zonas B & C</h5><p>50% del restaurante + 4 acres + reserva de 63 acres. Propiedad real. Valor combinado: $1,415,000</p></div></div>
+        </div>
+        <div class="total-box">
+          <div class="total-row"><span class="total-label">Efectivo Total (Base)</span><span class="total-val">$1,445,708</span></div>
+          <div class="total-row"><span class="total-label">Equity B+C (50%)</span><span class="total-val">$1,415,000</span></div>
+          <div class="total-row"><span class="total-label">Valor Total Creado</span><span class="total-val big">$2,860,708</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIOS -->
+<section class="scenarios" id="scenarios">
+  <div class="container">
+    <div class="section-label">Análisis de Escenarios</div>
+    <h2 class="section-title">Tres caminos,<br><em>todos rentables</em></h2>
+    <div class="scen-tabs">
+      <button class="scen-tab active" onclick="switchScen('base',this)">Caso Base</button>
+      <button class="scen-tab" onclick="switchScen('mid',this)">Caso Medio</button>
+      <button class="scen-tab" onclick="switchScen('up',this)">Caso Optimista</button>
+    </div>
+    <div class="scen-panel active" id="scen-base">
+      <div class="scen-stat"><div class="scen-moic">4.1x</div><div class="scen-moic-lbl">MOIC</div><div class="scen-irr">~57%</div><div class="scen-irr-lbl">Est. IRR</div></div>
+      <table class="scen-table"><tr><th>Metric</th><th>Value</th></tr>
+        <tr><td>Mix Cabaña / Lote</td><td>30 cabañas · 50 lotes solos</td></tr>
+        <tr><td>Ventas Totales</td><td>$7,200,000</td></tr>
+        <tr><td>Utilidad Neta del Proyecto</td><td>$2,023,415 (28.1%)</td></tr>
+        <tr><td>① Capital Devuelto</td><td>$700,000</td></tr>
+        <tr><td>② Retorno Preferente</td><td>$168,000</td></tr>
+        <tr><td>③ Utilidad Zona A (50%)</td><td>$577,708</td></tr>
+        <tr class="hl"><td>Efectivo Total al Inversionista</td><td>$1,445,708</td></tr>
+        <tr><td>Equity Zona B+C (50%)</td><td>$1,415,000</td></tr>
+        <tr class="hl"><td>Valor Total Creado</td><td>$2,860,708</td></tr>
+      </table>
+    </div>
+    <div class="scen-panel" id="scen-mid">
+      <div class="scen-stat"><div class="scen-moic">4.4x</div><div class="scen-moic-lbl">MOIC</div><div class="scen-irr">~61%</div><div class="scen-irr-lbl">Est. IRR</div></div>
+      <table class="scen-table"><tr><th>Metric</th><th>Value</th></tr>
+        <tr><td>Mix Cabaña / Lote</td><td>40 cabañas · 40 lotes solos</td></tr>
+        <tr><td>Ventas Totales</td><td>$8,560,000</td></tr>
+        <tr><td>Utilidad Neta del Proyecto</td><td>$2,438,421 (28.5%)</td></tr>
+        <tr><td>① Capital Devuelto</td><td>$700,000</td></tr>
+        <tr><td>② Retorno Preferente</td><td>$168,000</td></tr>
+        <tr><td>③ Utilidad Zona A (50%)</td><td>$785,211</td></tr>
+        <tr class="hl"><td>Efectivo Total al Inversionista</td><td>$1,653,211</td></tr>
+        <tr><td>Equity Zona B+C (50%)</td><td>$1,415,000</td></tr>
+        <tr class="hl"><td>Valor Total Creado</td><td>$3,068,211</td></tr>
+      </table>
+    </div>
+    <div class="scen-panel" id="scen-up">
+      <div class="scen-stat"><div class="scen-moic">4.7x</div><div class="scen-moic-lbl">MOIC</div><div class="scen-irr">~65%</div><div class="scen-irr-lbl">Est. IRR</div></div>
+      <table class="scen-table"><tr><th>Metric</th><th>Value</th></tr>
+        <tr><td>Mix Cabaña / Lote</td><td>50 cabañas · 30 lotes solos</td></tr>
+        <tr><td>Ventas Totales</td><td>$9,920,000</td></tr>
+        <tr><td>Utilidad Neta del Proyecto</td><td>$2,853,629 (28.8%)</td></tr>
+        <tr><td>① Capital Devuelto</td><td>$700,000</td></tr>
+        <tr><td>② Retorno Preferente</td><td>$168,000</td></tr>
+        <tr><td>③ Utilidad Zona A (50%)</td><td>$992,815</td></tr>
+        <tr class="hl"><td>Efectivo Total al Inversionista</td><td>$1,860,815</td></tr>
+        <tr><td>Equity Zona B+C (50%)</td><td>$1,415,000</td></tr>
+        <tr class="hl"><td>Valor Total Creado</td><td>$3,275,815</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-label">Galería</div>
+    <h2 class="gal-title">La propiedad,<br><em>antes & después</em></h2>
+    <p class="gal-sub">134 acres hoy — y la visión de lo que se convierte</p>
+    <div class="gal-tabs">
+      <button class="gal-tab active" onclick="switchGal('existing',this)">Propiedad Actual</button>
+      <button class="gal-tab" onclick="switchGal('vision',this)">Visión de Diseño</button>
+    </div>
+    <div class="gal-panel active" id="gal-existing">
+      <div class="gal-grid">
+        <div class="gal-item tall"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245396/IMG_4138_kaq0p0.webp" alt="Clubhouse"><div class="gal-overlay">Clubhouse & Estacionamiento</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245374/IMG_4147_jawe2b.webp" alt="Lake view"><div class="gal-overlay">Lake Placid · 3 millas</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245398/IMG_4137_due8ns.webp" alt="Fairways"><div class="gal-overlay">Front Nine · Fairways</div></div>
+        <div class="gal-item wide"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245383/IMG_4140_bazkec.webp" alt="Full aerial"><div class="gal-overlay">Propiedad Completa · 134 Acres</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779252819/E82CA689-2D2C-4296-95F0-2B8710D3A73D_mqliy5.png" alt="Aerial 2"><div class="gal-overlay">Lagunas Naturales</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779253193/EB3B0B67-D7AF-48F4-BC1E-B11B7159C571_ptzef6.png" alt="Aerial 3"><div class="gal-overlay">Fairways con Palmeras</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779253699/3BA8E703-DE64-4E7E-9717-6B36742956A5_y8cybj.png" alt="Overview"><div class="gal-overlay">Vista General del Sitio</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779254024/31085FDB-B945-452B-887D-D3802CEEFC55_paydjs.png" alt="Site plan"><div class="gal-overlay">Distribución de Lotes · Plano</div></div>
+      </div>
+    </div>
+    <div class="gal-panel" id="gal-vision">
+      <div class="gal-grid">
+        <div class="gal-item wide tall"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245403/6E2DB016-7008-4F9B-8170-4D4B00F80FEC_gxshcb.png" alt="Garden vision"><div class="gal-overlay">Jardín Comunitario · Atardecer</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245378/IMG_5086_rbgsgd.jpg" alt="Cabin ref"><div class="gal-overlay">Referencia de Cabaña · Madera + Metal</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245378/IMG_5085_z11yvs.jpg" alt="Cabin 2"><div class="gal-overlay">Marco de Madera · Acabados Naturales</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245403/6F43A198-E042-4F77-815C-4E5C36736B6B_twcw4d.png" alt="Clubhouse vision"><div class="gal-overlay">Visión Renovación Clubhouse</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245403/1FCBB779-ECE3-4822-A95D-47811BF994D3_o0jhbz.png" alt="Herb garden"><div class="gal-overlay">Jardín de Hierbas · Vida Agro</div></div>
+        <div class="gal-item"><img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245401/38047AE8-0CE5-4E5F-94FE-8D0F6043C3C1_hastdf.png" alt="Garden night"><div class="gal-overlay">Jardín Comunitario · Noche</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline" id="timeline">
+  <div class="container">
+    <div class="section-label">Ejecución</div>
+    <h2 class="section-title">24 meses hacia<br><em>retornos estabilizados</em></h2>
+    <div class="tl-track">
+      <div class="tl-item"><div class="tl-period">Mes 1–3</div><div class="tl-content"><h4>Adquisición & Fundación</h4><p>Cierra el bridge loan. Se adquiere la tierra. Casa Tequila sigue operando — $2,000/mes de ingresos desde el día uno. Inicia el proceso de platting con Highlands County.</p><span class="tl-badge">$24K/año de ingresos inmediatos</span></div></div>
+      <div class="tl-item"><div class="tl-period">Mes 3–8</div><div class="tl-content"><h4>Permisos + Pre-Ventas</h4><p>Aprobaciones de zoning. Lanza la campaña de pre-ventas — objetivo 25 depósitos a $5,000 c/u. Cabaña modelo instalada. Inicia construcción del complejo deportivo.</p><span class="tl-badge">$125K validación de pre-ventas</span></div></div>
+      <div class="tl-item"><div class="tl-period">Mes 6–9</div><div class="tl-content"><h4>Cierra el Préstamo de Desarrollo</h4><p>Con pre-ventas y equity en tierra como garantía, cierra el préstamo de desarrollo. Se hacen los primeros pedidos de cabañas. Inicia la construcción de infraestructura.</p><span class="tl-badge">$2.25M+ préstamo de desarrollo activado</span></div></div>
+      <div class="tl-item"><div class="tl-period">Mes 9–18</div><div class="tl-content"><h4>Construcción + Lanzamiento Suave</h4><p>Primeras cabañas ensambladas (6–8 semanas c/u). Lanzamiento suave del rental pool. Ventas tempranas pagan el bridge loan. Huerto y jardín comunitario instalados.</p><span class="tl-badge">Bridge loan pagado · pool operativo</span></div></div>
+      <div class="tl-item"><div class="tl-period">Mes 18–24</div><div class="tl-content"><h4>Full Capital + Retorno Pref.</h4><p>Los 80 lotes vendidos o bajo contrato. El inversionista recibe $700K de capital + retorno preferente 12% + 50% de utilidad Zona A. Zonas B+C tituladas legalmente al inversionista.</p><span class="tl-badge">Retorno completo al inversionista</span></div></div>
+      <div class="tl-item"><div class="tl-period">Año 2–5</div><div class="tl-content"><h4>Estabilización + Opcionalidad Resort</h4><p>El inversionista mantiene 50% de equity titulado en Zona B y Zona C. Se evalúa la viabilidad del resort. Las Zonas B+C se convierten en activos independientes generadores de ingresos.</p><span class="tl-badge">Equity permanente · ingresos pasivos</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKSTOP -->
+<section class="backstop">
+  <div class="container">
+    <div class="section-label">Seguridad del Retorno</div>
+    <h2 class="section-title">11× de cobertura sobre<br><em>tu retorno preferente</em></h2>
+    <div class="backstop-grid">
+      <div class="cov-card">
+        <div class="cov-big"><div class="cov-num">11.1×</div><div class="cov-lbl">Ratio de Cobertura</div></div>
+        <div class="bar-group">
+          <div class="bar-item"><div class="bar-labels"><span>Obligación Anual Pref.</span><span>$84K/yr</span></div><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div></div>
+          <div class="bar-item"><div class="bar-labels"><span>Ingresos Recurrentes GP</span><span>$888K/yr</span></div><div class="bar-track"><div class="bar-fill gold" style="width:100%"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.85rem;line-height:1.75;color:var(--bark);margin-bottom:20px">El GP retiene tres flujos de ingresos recurrentes del negocio operativo. Estos demuestran capacidad financiera real para honrar compromisos durante todo el ciclo del proyecto.</p>
+        <div class="income-list">
+          <div class="income-item"><div><h5>Gestión de Propiedades</h5><p>Comisión 30% · 40 cabañas · 62% ocupación</p></div><span class="income-amount">$528K/yr</span></div>
+          <div class="income-item"><div><h5>Recaudos HOA</h5><p>$350/mes × 80 propietarios</p></div><span class="income-amount">$336K/yr</span></div>
+          <div class="income-item"><div><h5>Arriendo Restaurante</h5><p>Casa Tequila · activo desde el día uno</p></div><span class="income-amount">$24K/yr</span></div>
+        </div>
+        <div class="income-total"><span>Total Anual Recurrente</span><span>$888,600</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="interest">
+  <div class="cta-bg">
+    <img src="https://res.cloudinary.com/df9mz9qei/image/upload/v1779245398/IMG_4137_due8ns.webp" alt="Placid Ranch">
+  </div>
+  <div class="cta-inner">
+    <h2>¿Listo para ser parte de<br><em>Placid Ranch?</em></h2>
+    <p>Esta es una expresión de interés no vinculante. Nuestro equipo hará seguimiento con el paquete completo de due diligence, borrador del acuerdo operativo, y una llamada para responder cada pregunta.</p>
+    <div class="cta-form">
+      <div class="form-row">
+        <div class="form-field"><label>Nombre Completo</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="form-field"><label>Correo Electrónico</label><input type="email" placeholder="your@email.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label>Monto de Inversión</label><select><option>Seleccionar rango</option><option>$100K – $250K</option><option>$250K – $500K</option><option>$500K – $700K</option><option>$700K (full raise)</option></select></div>
+        <div class="form-field"><label>Escenario Preferido</label><select><option>Seleccionar escenario</option><option>Caso Base (4.1x)</option><option>Caso Medio (4.4x)</option><option>Caso Optimista (4.7x)</option></select></div>
+      </div>
+      <div class="form-row"><div class="form-field full"><label>Preguntas / Notas</label><textarea rows="3" placeholder="Cualquier pregunta sobre la estructura del deal, la propiedad o el timeline..."></textarea></div></div>
+      <button class="submit-btn" onclick="handleSubmit(this)">Enviar Expresión de Interés →</button>
+      <p class="disclaimer">Este documento está preparado únicamente para inversionistas calificados y no constituye una oferta de venta de valores. Todas las proyecciones son estimaciones a futuro. · BKS-2026-PLR-003 · Mayo 2026 · Brickstackers Intelligence Capital Desk</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Placid <span>Ranch</span></div>
+  <div class="footer-meta">
+    <div>BKS-2026-PLR-003 · May 2026</div>
+    <div>Brickstackers Intelligence · Mesa de Capital</div>
+    <div>3601 Placid Lakes Blvd · Lake Placid, FL 33852</div>
+  </div>
+</footer>
+
+<script>
+function switchScen(id,btn){
+  document.querySelectorAll('.scen-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.scen-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('scen-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function switchGal(id,btn){
+  document.querySelectorAll('.gal-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.gal-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('gal-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function handleSubmit(btn){
+  btn.textContent='✓ Recibido — Te contactamos pronto';
+  btn.style.background='var(--soil)';
+  btn.disabled=true;
+}
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.zone-card,.amenity-tile,.spec-box,.ret-card,.wf-step,.tl-item,.income-item,.statement-pillar').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(16px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
